@@ -1,10 +1,11 @@
 import type {
+  EventMetric,
   FaqItem,
   GalleryMoment,
   HeroFact,
   NavLink,
+  SocialLink,
   Speaker,
-  SponsorTier,
   TicketTier,
 } from '@/types/conference';
 
@@ -14,13 +15,28 @@ export const HERO_REVEAL_DELAY = 1.9;
 /** Target event timestamp: 23 January 2027, 8:00 AM WAT. */
 export const EVENT_TARGET_MS = new Date('2027-01-23T08:00:00+01:00').getTime();
 
-// TODO: replace with the organisers' real address.
-export const SPONSOR_EMAIL = 'sponsors@example.com';
-export const INSTAGRAM_URL = 'https://www.instagram.com/the_olushola';
+export const SPONSOR_EMAIL = 'sponsors@theaudacityconference.com';
+
+export const SOCIAL_LINKS: SocialLink[] = [
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    href: 'https://www.instagram.com/theaudacity.conference/',
+  },
+  {
+    id: 'youtube',
+    label: 'YouTube',
+    href: 'https://www.youtube.com/@the_olushola',
+  },
+  {
+    id: 'facebook',
+    label: 'Facebook',
+    href: 'https://web.facebook.com/people/The-Olushola/100081910939164/',
+  },
+];
 
 export const NAV_LINKS: NavLink[] = [
   { label: 'About', href: '#about' },
-  { label: '2026', href: '#last-year' },
   { label: 'Tickets', href: '#tickets' },
   { label: 'Partners', href: '#sponsors' },
   { label: 'FAQ', href: '#faq' },
@@ -32,8 +48,8 @@ export const HERO_FACTS: HeroFact[] = [
   { id: 'pin', label: 'Celebr8 Center HQ, Ikeja, Lagos', accentColor: 'var(--amber)' },
 ];
 
-export const MARQUEE_PRIMARY = 'Success Systems Fearless Audacity Lagos 2027 ';
-export const MARQUEE_SECONDARY = 'Build the systems. Make it possible. Lagos 2027. ';
+export const MARQUEE_PRIMARY = 'The Audacity Conference 2027 ';
+export const MARQUEE_SECONDARY = 'Be Bold. Be Daring. Be Swift. ';
 
 export const ABOUT_SPEAKERS: Speaker[] = [
   {
@@ -44,9 +60,27 @@ export const ABOUT_SPEAKERS: Speaker[] = [
   },
   {
     name: 'Debola Deji-Kurunmi',
-    role: 'Guest',
+    role: 'Co-host',
     photo: '/people/debola.jpg',
     accentColor: 'var(--magenta)',
+  },
+];
+
+export const LAST_YEAR_METRICS: EventMetric[] = [
+  {
+    value: '8,000+',
+    label: 'Registrations in under 24 hours of launch',
+    accentColor: 'var(--magenta)',
+  },
+  {
+    value: '1,000s',
+    label: 'Founders, creatives & professionals in Lagos + online',
+    accentColor: 'var(--sky)',
+  },
+  {
+    value: '3',
+    label: 'Keynote powerhouses alongside host Olushola Olaleye',
+    accentColor: 'var(--amber)',
   },
 ];
 
@@ -109,55 +143,41 @@ export const GALLERY_MOMENTS: GalleryMoment[] = [
   { title: 'After the talks', accentColor: 'var(--magenta)', imageSrc: '/gallery/6.jpg' },
 ];
 
-export const PAST_PARTNERS: string[] = [
-  'Toptier',
-  'Ecobank Business',
-  'Echelon Strategy',
-  'Me Branding You',
-];
-
-export const SPONSOR_TIERS: SponsorTier[] = [
-  {
-    title: 'Title partner',
-    description: 'Headline branding on stage, screens and the website, plus a speaking slot.',
-    accentColor: 'var(--magenta)',
-  },
-  {
-    title: 'Session partner',
-    description: 'Your name on a session, a logo on the schedule and a mention to the online audience.',
-    accentColor: 'var(--sky)',
-  },
-  {
-    title: 'Exhibition partner',
-    description: 'A booth in front of attendees who are there to meet and learn.',
-    accentColor: 'var(--amber)',
-  },
-];
-
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: 'When and where is it?',
-    answer: 'Saturday 23 January 2027 at Celebr8 Center HQ, Ikeja, Lagos. Doors open at 8:00 AM.',
+    question: 'When and where is The Audacity Conference 2027?',
+    answer:
+      'Saturday, 23 January 2027 at Celebr8 Center HQ, Ikeja, Lagos. Doors open at 8:00 AM WAT—arrive early for check-in, networking, and exhibition booths.',
   },
   {
-    question: 'Who is it for?',
+    question: 'What is "Building Success Systems" all about?',
     answer:
-      'Students, entrepreneurs, career professionals and anyone who wants to be more intentional about their growth.',
+      'This year moves beyond hype and motivation into practical, repeatable systems for business execution, leadership, career clarity, and sustainable growth.',
   },
   {
-    question: 'What is the difference between the two tickets?',
+    question: 'Who is hosting and speaking at the Lagos edition?',
     answer:
-      'General access covers every session, the exhibition and the networking area. Prime adds reserved seating near the stage, priority check-in and complimentary refreshments.',
+      'The Audacity Conference 2027 is hosted by Olushola Olaleye alongside co-host Debola Deji-Kurunmi (DDK), bringing together leaders, builders, and practitioners in one room.',
   },
   {
-    question: 'How do I get my ticket?',
+    question: 'Who should attend?',
     answer:
-      'Tickets are sold on Selar. Pick a category, pay, and the full event information is sent to you after purchase.',
+      'Entrepreneurs, founders, career professionals, creatives, and students who want clear frameworks and real-world accountability to turn ambition into consistent results.',
   },
   {
-    question: 'Is this the only city?',
+    question: 'What is the difference between General Access (₦12,000) and Prime / Premium (₦60,000)?',
     answer:
-      'Lagos is the first stop in a 12-city Audacity Conference expansion. More cities will be announced.',
+      'General Access includes all conference sessions, standard seating, partner booths, and general networking. Prime / Premium adds reserved seating closer to the stage, priority check-in, and complimentary refreshments.',
+  },
+  {
+    question: 'How do I receive my ticket after payment?',
+    answer:
+      'Tickets are processed securely on Selar. Once your payment is confirmed, your ticket confirmation and full event entry details are sent straight to your email.',
+  },
+  {
+    question: 'Will The Audacity Conference come to other states or cities?',
+    answer:
+      'Yes. Lagos is stop #1 of our 12-city expansion tour, opening the way for upcoming editions across other Nigerian states and beyond.',
   },
 ];
 

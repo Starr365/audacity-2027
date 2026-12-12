@@ -1,20 +1,29 @@
 'use client';
 
-import type { CSSProperties } from 'react';
 import { motion, type MotionStyle } from 'framer-motion';
+import { ActionButton } from '@/components/ui/ActionButton';
 import { SectionContainer } from '@/components/ui/SectionContainer';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { CITY_TOUR_COUNT } from '@/data/conference';
+import { getTicketUrl, handleTicketClick } from '@/lib/links';
 
 export function CitiesTourSection() {
   return (
     <SectionContainer id="cities" surface="sky" className="text-center">
-      <SectionHeading text="Lagos is stop one of twelve" />
-      <p>The Audacity Conference is going city to city. Lagos opens the tour.</p>
+      <SectionHeading
+        text="Lagos is first—opening the road to other states"
+        spacing="tight"
+      />
+
+      <p className="mx-auto max-w-[640px] text-lg font-semibold leading-relaxed md:text-[1.2rem]">
+        Lagos opens stop #1 of our 12-city expansion tour, paving the way as The Audacity
+        Conference expands into other states across Nigeria and beyond. Be in the room where it
+        begins.
+      </p>
 
       <div
         aria-hidden="true"
-        className="mx-auto mt-[30px] flex max-w-[560px] flex-wrap justify-center gap-2.5"
+        className="mx-auto mt-6 flex max-w-[560px] flex-wrap justify-center gap-2.5"
       >
         {Array.from({ length: CITY_TOUR_COUNT }, (_, index) => {
           const isFirst = index === 0;
@@ -36,6 +45,12 @@ export function CitiesTourSection() {
             />
           );
         })}
+      </div>
+
+      <div className="mt-6">
+        <ActionButton href={getTicketUrl('cities')} onClick={handleTicketClick('cities')}>
+          Get your Lagos ticket
+        </ActionButton>
       </div>
     </SectionContainer>
   );

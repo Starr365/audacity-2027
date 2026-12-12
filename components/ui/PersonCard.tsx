@@ -6,6 +6,8 @@ import type { Speaker } from '@/types/conference';
 
 interface PersonCardProps {
   speaker: Speaker;
+  aspectClassName?: string;
+  className?: string;
 }
 
 function getInitials(name: string): string {
@@ -16,13 +18,17 @@ function getInitials(name: string): string {
     .join('');
 }
 
-export function PersonCard({ speaker }: PersonCardProps) {
+export function PersonCard({
+  speaker,
+  aspectClassName = 'aspect-[3/4]',
+  className = '',
+}: PersonCardProps) {
   const { name, role, photo, accentColor } = speaker;
   const [imageError, setImageError] = useState(false);
 
   return (
     <motion.div
-      className="relative flex aspect-[3/4] items-end overflow-hidden rounded-[26px] text-white"
+      className={`relative flex items-end overflow-hidden rounded-[26px] text-white ${aspectClassName} ${className}`}
       style={{ backgroundColor: accentColor }}
       initial={{ opacity: 0, y: 60, rotate: 5 }}
       whileInView={{ opacity: 1, y: 0, rotate: 0 }}

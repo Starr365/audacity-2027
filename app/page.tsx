@@ -8,7 +8,7 @@ import { HeroSection } from '@/components/landing/HeroSection';
 import { IntroCurtain } from '@/components/landing/IntroCurtain';
 import { LastYearSection } from '@/components/landing/LastYearSection';
 import { MarqueeBand } from '@/components/landing/MarqueeBand';
-import { ScrollProgressBar } from '@/components/landing/ScrollProgressBar';
+import { Navbar } from '@/components/landing/Navbar';
 import { SponsorsSection } from '@/components/landing/SponsorsSection';
 import { TicketsSection } from '@/components/landing/TicketsSection';
 import { MARQUEE_PRIMARY, MARQUEE_SECONDARY } from '@/data/conference';
@@ -17,7 +17,7 @@ export default function HomePage() {
   return (
     <main>
       <IntroCurtain />
-      <ScrollProgressBar />
+      <Navbar />
 
       <HeroSection />
       <MarqueeBand text={MARQUEE_PRIMARY} />

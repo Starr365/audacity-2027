@@ -11,7 +11,6 @@ import {
 } from 'framer-motion';
 import { ActionButton } from '@/components/ui/ActionButton';
 import { BrandLogo } from '@/components/ui/BrandLogo';
-import { Navbar } from '@/components/landing/Navbar';
 import { HERO_FACTS, HERO_REVEAL_DELAY } from '@/data/conference';
 import { getTicketUrl, handleTicketClick } from '@/lib/links';
 import type { HeroFact } from '@/types/conference';
@@ -247,9 +246,7 @@ export function HeroSection() {
         />
       ))}
 
-      <Navbar />
-
-      <div className="relative z-[1] mx-auto flex w-full max-w-[1080px] flex-1 flex-col items-center justify-center px-6 pb-[70px] pt-12">
+      <div className="relative z-[1] mx-auto flex w-full max-w-[1080px] flex-1 flex-col items-center justify-center px-6 pb-[70px] pt-28">
         <motion.div
           initial={{ opacity: 0, y: -24, scale: 0.8 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}

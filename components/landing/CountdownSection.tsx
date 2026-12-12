@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { EVENT_TARGET_MS } from '@/data/conference';
 
@@ -15,20 +14,9 @@ function CountdownCell({ value, label }: CountdownCellProps) {
     <div className="w-[clamp(70px,18vw,150px)] rounded-[20px] bg-white/[0.08] py-5">
       <span
         aria-label={`${value} ${label}`}
-        className="block h-[1.1em] overflow-hidden text-[clamp(2.2rem,8vw,4.8rem)] font-extrabold leading-[1.1] text-brand-sky"
+        className="block text-[clamp(2.2rem,8vw,4.8rem)] font-extrabold leading-[1.1] tabular-nums text-brand-sky"
       >
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.span
-            key={value}
-            initial={{ y: '100%' }}
-            animate={{ y: 0 }}
-            exit={{ y: '-100%' }}
-            transition={{ duration: 0.35 }}
-            className="block"
-          >
-            {String(value).padStart(2, '0')}
-          </motion.span>
-        </AnimatePresence>
+        {String(value).padStart(2, '0')}
       </span>
       <small className="text-[0.9rem] opacity-75">{label}</small>
     </div>

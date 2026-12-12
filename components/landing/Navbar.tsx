@@ -10,9 +10,9 @@ export function Navbar() {
       initial={{ opacity: 0, y: -24, scale: 0.8 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ delay: HERO_REVEAL_DELAY, type: 'spring' }}
-      className="relative z-20 mx-auto flex w-full max-w-[1080px] justify-center px-6 pt-6"
+      className="pointer-events-none fixed inset-x-0 top-0 z-50 mx-auto flex w-full max-w-[1080px] justify-center px-4 pt-4 sm:px-6 sm:pt-5"
     >
-      <div className="inline-flex flex-wrap items-center justify-center gap-1 rounded-full border-2 border-brand-purple/15 bg-white/80 px-3 py-1.5 shadow-sm backdrop-blur-sm sm:gap-2">
+      <div className="pointer-events-auto inline-flex flex-wrap items-center justify-center gap-1 rounded-full border-2 border-brand-purple/15 bg-white/85 px-3 py-1.5 shadow-md backdrop-blur-md sm:gap-2">
         {NAV_LINKS.map((link) => (
           <a
             key={link.href}

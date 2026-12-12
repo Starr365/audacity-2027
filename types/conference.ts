@@ -1,4 +1,4 @@
-export type TrackLocation = 'hero' | 'general' | 'prime' | 'footer' | 'navbar';
+export type TrackLocation = 'hero' | 'general' | 'prime' | 'footer' | 'navbar' | 'cities';
 
 export type BrandColorVar =
   | 'var(--purple)'
@@ -8,6 +8,12 @@ export type BrandColorVar =
   | 'var(--amber)';
 
 export interface NavLink {
+  label: string;
+  href: string;
+}
+
+export interface SocialLink {
+  id: 'instagram' | 'youtube' | 'facebook';
   label: string;
   href: string;
 }
@@ -25,6 +31,12 @@ export interface Speaker {
   accentColor: BrandColorVar;
 }
 
+export interface EventMetric {
+  value: string;
+  label: string;
+  accentColor: BrandColorVar;
+}
+
 export interface TicketTier {
   id: 'general' | 'prime';
   name: string;
@@ -38,12 +50,6 @@ export interface GalleryMoment {
   title: string;
   accentColor: BrandColorVar;
   imageSrc: string;
-}
-
-export interface SponsorTier {
-  title: string;
-  description: string;
-  accentColor: BrandColorVar;
 }
 
 export interface FaqItem {

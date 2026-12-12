@@ -1,3 +1,6 @@
+'use client';
+
+import { motion } from 'framer-motion';
 import { PersonCard } from '@/components/ui/PersonCard';
 import { SectionContainer } from '@/components/ui/SectionContainer';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -8,23 +11,53 @@ export function AboutSection() {
     <SectionContainer
       id="about"
       surface="cream"
-      innerClassName="grid grid-cols-1 items-center gap-[30px] md:grid-cols-[1.1fr_0.9fr] md:gap-[60px]"
+      innerClassName="grid grid-cols-1 items-start gap-8 md:grid-cols-[0.9fr_1.1fr] md:gap-10"
     >
       <div>
-        <SectionHeading text="What does it take to build a life that keeps producing results?" />
-        <p>
-          Desire alone isn’t enough. This year’s Lagos edition brings together people, ideas and
-          practical insight on the systems behind lasting success.
-        </p>
-        <p className="mt-3.5">
-          Whether you’re a student, an entrepreneur or a career professional, you’ll leave with a
-          clearer way to build.
-        </p>
+        <motion.span
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.45 }}
+          className="mb-2 inline-block rounded-full bg-brand-magenta/10 px-4 py-1 text-xs font-extrabold uppercase tracking-[0.14em] text-brand-magenta"
+        >
+          About the Conference
+        </motion.span>
+
+        <SectionHeading
+          text="The Audacity Conference 2027: Building Success Systems"
+          spacing="tight"
+        />
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.6, delay: 0.12 }}
+          className="space-y-4 border-l-4 border-brand-magenta pl-5 text-lg font-semibold leading-relaxed text-brand-ink/90 md:text-[1.2rem]"
+        >
+          <p>
+            Desire alone isn’t enough. On 23 January 2027 at Celebr8 Center HQ, Ikeja, Lagos, host{' '}
+            <strong className="font-extrabold text-brand-purple">Olushola Olaleye</strong> and
+            co-host{' '}
+            <strong className="font-extrabold text-brand-purple">Debola Deji-Kurunmi</strong>{' '}
+            convene builders, leaders, and ambitious minds around one focus: building systems that
+            keep producing results.
+          </p>
+          <p>
+            Whether you’re an entrepreneur scaling a venture, a career professional, or a student,
+            you’ll leave with repeatable frameworks for execution, leadership, and lasting growth.
+          </p>
+        </motion.div>
       </div>
 
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-[18px]">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         {ABOUT_SPEAKERS.map((speaker) => (
-          <PersonCard key={speaker.name} speaker={speaker} />
+          <PersonCard
+            key={speaker.name}
+            speaker={speaker}
+            aspectClassName="aspect-[3/4.2]"
+          />
         ))}
       </div>
     </SectionContainer>

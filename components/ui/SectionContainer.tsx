@@ -31,7 +31,7 @@ export function SectionContainer({
   return (
     <section
       id={id}
-      className={`py-[70px] md:py-[100px] ${SURFACE_CLASSES[surface]} ${className}`}
+      className={`py-12 md:py-16 ${SURFACE_CLASSES[surface]} ${className}`}
     >
       <div className={`mx-auto px-6 ${widthClass} ${innerClassName}`}>{children}</div>
     </section>
