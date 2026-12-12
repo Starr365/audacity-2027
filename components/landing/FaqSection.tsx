@@ -30,7 +30,7 @@ export function FaqSection() {
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setOpenIndex(isOpen ? -1 : index)}
-                className="flex w-full cursor-pointer items-center justify-between gap-5 px-6 py-5 text-left text-[1.08rem] font-bold text-brand-purple md:text-[1.15rem]"
+                className="flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-4 text-left text-base font-bold text-brand-purple sm:gap-5 sm:px-6 sm:py-5 sm:text-[1.15rem]"
               >
                 <span>{item.question}</span>
                 <i className="faq-icon" data-open={isOpen} aria-hidden="true" />
@@ -45,7 +45,7 @@ export function FaqSection() {
                     transition={{ duration: 0.28 }}
                     className="overflow-hidden"
                   >
-                    <p className="px-6 pb-5 pr-12 font-medium leading-relaxed text-brand-ink/85">
+                    <p className="px-4 pb-4 pr-6 text-sm font-medium leading-relaxed text-brand-ink/85 sm:px-6 sm:pb-5 sm:pr-12 sm:text-base">
                       {item.answer}
                     </p>
                   </motion.div>

@@ -9,15 +9,15 @@ interface TicketSplitAndLocationsCardProps {
 
 export function TicketSplitAndLocationsCard({ cities }: TicketSplitAndLocationsCardProps) {
   return (
-    <section className="rounded-[28px] bg-white p-7">
+    <section className="rounded-[24px] bg-white p-5 sm:rounded-[28px] sm:p-7">
       <h2 className="mb-[18px] text-[1.25rem] tracking-[-0.01em]">Which ticket gets the clicks</h2>
 
-      <div className="flex h-[46px] overflow-hidden rounded-[14px] font-bold">
+      <div className="flex h-[46px] overflow-hidden rounded-[14px] text-xs font-bold sm:text-base">
         <motion.div
           initial={{ width: 0 }}
           animate={{ width: '68%' }}
           transition={{ duration: 0.9 }}
-          className="grid place-items-center whitespace-nowrap bg-brand-sky"
+          className="grid place-items-center whitespace-nowrap bg-brand-sky px-1"
         >
           General 68%
         </motion.div>
@@ -25,7 +25,7 @@ export function TicketSplitAndLocationsCard({ cities }: TicketSplitAndLocationsC
           initial={{ width: 0 }}
           animate={{ width: '32%' }}
           transition={{ duration: 0.9 }}
-          className="grid place-items-center whitespace-nowrap bg-brand-purple text-white"
+          className="grid place-items-center whitespace-nowrap bg-brand-purple px-1 text-white"
         >
           Prime 32%
         </motion.div>

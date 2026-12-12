@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { MobileCardDeck } from '@/components/ui/MobileCardDeck';
 import { PersonCard } from '@/components/ui/PersonCard';
 import { SectionContainer } from '@/components/ui/SectionContainer';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -34,7 +35,7 @@ export function AboutSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.6, delay: 0.12 }}
-          className="space-y-4 border-l-4 border-brand-magenta pl-5 text-lg font-semibold leading-relaxed text-brand-ink/90 md:text-[1.2rem]"
+          className="space-y-4 border-l-4 border-brand-magenta pl-4 text-base font-semibold leading-relaxed text-brand-ink/90 sm:pl-5 sm:text-lg md:text-[1.2rem]"
         >
           <p>
             Desire alone isn’t enough. On 23 January 2027 at Celebr8 Center HQ, Ikeja, Lagos, host{' '}
@@ -51,14 +52,18 @@ export function AboutSection() {
         </motion.div>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        {ABOUT_SPEAKERS.map((speaker) => (
-          <PersonCard
-            key={speaker.name}
-            speaker={speaker}
-            aspectClassName="aspect-[3/4.2]"
-          />
-        ))}
+      <div>
+        <MobileCardDeck speakers={ABOUT_SPEAKERS} aspectClassName="aspect-[3/4.2]" />
+
+        <div className="hidden gap-5 sm:grid sm:grid-cols-2">
+          {ABOUT_SPEAKERS.map((speaker) => (
+            <PersonCard
+              key={speaker.name}
+              speaker={speaker}
+              aspectClassName="aspect-[3/4.2]"
+            />
+          ))}
+        </div>
       </div>
     </SectionContainer>
   );

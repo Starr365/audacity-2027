@@ -26,7 +26,7 @@ export function KpiGrid({ visitors, clicks }: KpiGridProps) {
   ];
 
   return (
-    <div className="mb-5 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
+    <div className="mb-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
       {items.map((item, index) => (
         <motion.div
           key={item.label}
@@ -34,10 +34,10 @@ export function KpiGrid({ visitors, clicks }: KpiGridProps) {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: index * 0.08, type: 'spring' }}
-          className="rounded-[24px] border-b-[8px] bg-white p-[22px]"
+          className="rounded-[20px] border-b-[8px] bg-white p-4 sm:rounded-[24px] sm:p-[22px]"
         >
           <small className="block font-semibold opacity-70">{item.label}</small>
-          <strong className="text-[2.6rem] font-extrabold leading-[1.1] text-brand-purple">
+          <strong className="text-[1.9rem] font-extrabold leading-[1.1] text-brand-purple sm:text-[2.6rem]">
             <AnimatedNumber value={item.value} suffix={item.suffix} />
           </strong>
         </motion.div>

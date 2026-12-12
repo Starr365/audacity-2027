@@ -15,7 +15,7 @@ export function CitiesTourSection() {
         spacing="tight"
       />
 
-      <p className="mx-auto max-w-[640px] text-lg font-semibold leading-relaxed md:text-[1.2rem]">
+      <p className="mx-auto max-w-[640px] text-base font-semibold leading-relaxed sm:text-lg md:text-[1.2rem]">
         Lagos opens stop #1 of our 12-city expansion tour, paving the way as The Audacity
         Conference expands into other states across Nigeria and beyond. Be in the room where it
         begins.
@@ -37,7 +37,7 @@ export function CitiesTourSection() {
               whileInView={{ scale: 1 }}
               viewport={{ once: true }}
               transition={{ type: 'spring', delay: index * 0.07 }}
-              className={`h-[34px] w-[34px] rounded-full ${
+              className={`h-7 w-7 rounded-full sm:h-[34px] sm:w-[34px] ${
                 isFirst
                   ? 'city-dot-first bg-brand-magenta opacity-100'
                   : 'city-dot-wave bg-brand-purple opacity-25'

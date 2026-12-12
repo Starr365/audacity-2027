@@ -67,13 +67,13 @@ Create a `.env.local` file in the project root when needed:
     └── people/              # Speaker & host portraits
 ```
 
-## Configuration & Assets
+<!-- ## Configuration & Assets
 
 - **Event content & links:** Update speakers, ticket tiers, FAQs, partner email (`SPONSOR_EMAIL`), countdown target (`EVENT_TARGET_MS`), and social links (`SOCIAL_LINKS`) in `data/conference.ts`.
 - **Speaker portraits:** Located in `public/people/` (`olushola.jpg`, `debola.jpg`, `ibukun.jpg`, `iren.jpg`, `triciabiz.jpg`). `PersonCard` falls back to initials if an image fails to load.
 - **Gallery photos:** Place `1.jpg` through `6.jpg` inside `public/gallery/`. Branded placeholder tiles render until images are provided.
 - **Brand logo:** Defined in `components/ui/BrandLogo.tsx`. Replace the inline SVG mark with an `<img>` pointing to official artwork when available.
-- **Analytics:** Ticket CTAs automatically append `utm_source=website&utm_medium=cta&utm_content=<location>` and push `buy_click` events to `window.dataLayer` via `lib/track.ts`.
+- **Analytics:** Ticket CTAs automatically append `utm_source=website&utm_medium=cta&utm_content=<location>` and push `buy_click` events to `window.dataLayer` via `lib/track.ts`. -->
 
 ## Deployment
 

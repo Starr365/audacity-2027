@@ -12,21 +12,21 @@ export function TicketsSection() {
     <SectionContainer id="tickets" surface="cream">
       <SectionHeading text="Pick your seat" />
 
-      <div className="mt-[34px] grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6 [perspective:1200px]">
+      <div className="mt-6 grid grid-cols-1 gap-6 [perspective:1200px] sm:mt-[34px] md:grid-cols-2">
         {TICKET_TIERS.map((tier) => {
           const isFeatured = Boolean(tier.featured);
 
           return (
             <TiltCard
               key={tier.id}
-              className={`rounded-[30px] border-[3px] border-brand-purple p-[38px] ${
-                isFeatured ? 'rotate-[1deg] bg-brand-purple text-white' : ''
+              className={`rounded-[26px] border-[3px] border-brand-purple p-6 sm:rounded-[30px] sm:p-[38px] ${
+                isFeatured ? 'bg-brand-purple text-white md:rotate-[1deg]' : ''
               }`}
             >
               <h3 className="text-[1.2rem]">{tier.name}</h3>
 
               <div
-                className={`mb-3.5 mt-1.5 text-[3rem] font-extrabold ${
+                className={`mb-3.5 mt-1.5 text-[2.35rem] font-extrabold sm:text-[3rem] ${
                   isFeatured ? 'text-brand-amber' : ''
                 }`}
               >

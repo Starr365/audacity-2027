@@ -15,7 +15,7 @@ import { MARQUEE_PRIMARY, MARQUEE_SECONDARY } from '@/data/conference';
 
 export default function HomePage() {
   return (
-    <main>
+    <main className="overflow-x-clip">
       <IntroCurtain />
       <Navbar />
 

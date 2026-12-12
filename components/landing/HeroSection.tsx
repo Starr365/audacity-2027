@@ -90,7 +90,7 @@ function FloatingOrb({
   return (
     <motion.i
       aria-hidden="true"
-      className="pointer-events-none absolute z-0"
+      className="pointer-events-none absolute z-0 opacity-60 sm:opacity-100"
       style={{ left: x, top: y, x: translateX, y: translateY }}
       initial={{ opacity: 0, scale: 0 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -125,7 +125,7 @@ function TitlePlate({ text, direction, delay, className }: TitlePlateProps) {
       }}
       animate={{ clipPath: 'inset(-40% -10% -40% -10%)' }}
       transition={{ delay, duration: 0.7, ease: [0.77, 0, 0.18, 1] }}
-      className={`inline-block rounded-[18px] px-[0.5em] pb-[0.16em] pt-[0.08em] text-[clamp(3.2rem,12vw,8rem)] font-extrabold leading-none tracking-[-0.035em] shadow-[0_18px_40px_-18px_rgba(63,21,89,0.5)] ${className}`}
+      className={`inline-block rounded-[16px] px-[0.5em] pb-[0.16em] pt-[0.08em] text-[clamp(2.5rem,11.5vw,8rem)] font-extrabold leading-none tracking-[-0.035em] shadow-[0_18px_40px_-18px_rgba(63,21,89,0.5)] sm:rounded-[18px] ${className}`}
     >
       {[...text].map((char, index) => (
         <motion.span
@@ -246,7 +246,7 @@ export function HeroSection() {
         />
       ))}
 
-      <div className="relative z-[1] mx-auto flex w-full max-w-[1080px] flex-1 flex-col items-center justify-center px-6 pb-[70px] pt-28">
+      <div className="relative z-[1] mx-auto flex w-full max-w-[1080px] flex-1 flex-col items-center justify-center px-5 pb-14 pt-24 sm:px-6 sm:pb-[70px] sm:pt-28">
         <motion.div
           initial={{ opacity: 0, y: -24, scale: 0.8 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -306,7 +306,7 @@ export function HeroSection() {
                   damping: 12,
                   delay: HERO_REVEAL_DELAY + 2.2 + index * 0.12,
                 }}
-                className="inline-flex items-center gap-2.5 rounded-full border-[3px] border-brand-purple bg-white py-2.5 pl-3 pr-5 font-bold text-brand-purple"
+                className="inline-flex max-w-full items-center gap-2 rounded-full border-[3px] border-brand-purple bg-white px-4 py-2 text-sm font-bold text-brand-purple sm:gap-2.5 sm:py-2.5 sm:pl-3 sm:pr-5 sm:text-base"
               >
                 <FactIcon id={fact.id} />
                 {fact.label}
