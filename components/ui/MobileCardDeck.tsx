@@ -1,27 +1,39 @@
 'use client';
 
-import { useState } from 'react';
-import { AnimatePresence, motion, type PanInfo } from 'framer-motion';
+import { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion, type PanInfo } from 'framer-motion';
 import { PersonCard } from '@/components/ui/PersonCard';
 import type { Speaker } from '@/types/conference';
 
 interface MobileCardDeckProps {
   speakers: Speaker[];
   aspectClassName?: string;
+  intervalMs?: number;
 }
 
 export function MobileCardDeck({
   speakers,
   aspectClassName = 'aspect-[3/4]',
+  intervalMs = 3200,
 }: MobileCardDeckProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
   const total = speakers.length;
 
-  const advanceCard = () => {
+  const advanceCard = useCallback(() => {
+    if (total <= 1) return;
     setActiveIndex((current) => (current + 1) % total);
-  };
+  }, [total]);
+
+  useEffect(() => {
+    if (total <= 1 || isDragging || prefersReducedMotion) return;
+    const timer = setInterval(advanceCard, intervalMs);
+    return () => clearInterval(timer);
+  }, [advanceCard, intervalMs, isDragging, prefersReducedMotion, total]);
 
   const handleDragEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    setIsDragging(false);
     if (info.offset.y < -45 || info.velocity.y < -280) {
       advanceCard();
     }
@@ -30,7 +42,7 @@ export function MobileCardDeck({
   // Order speakers starting from the active front card so z-index & peek offsets stay crisp.
   const orderedStack = speakers.map((_, offset) => {
     const speakerIndex = (activeIndex + offset) % total;
-    return { speaker: speakers[speakerIndex], offset, speakerIndex };
+    return { speaker: speakers[speakerIndex], offset };
   });
 
   return (
@@ -65,12 +77,13 @@ export function MobileCardDeck({
                     opacity: 0,
                     scale: 0.92,
                     rotate: -4,
-                    transition: { duration: 0.25, ease: 'easeIn' },
+                    transition: { duration: 0.28, ease: 'easeIn' },
                   }}
                   transition={{ type: 'spring', stiffness: 260, damping: 24 }}
                   drag={isFront ? 'y' : false}
                   dragConstraints={{ top: -160, bottom: 24 }}
                   dragElastic={0.35}
+                  onDragStart={isFront ? () => setIsDragging(true) : undefined}
                   onDragEnd={isFront ? handleDragEnd : undefined}
                   className={`absolute inset-0 touch-none ${
                     isFront ? 'cursor-grab active:cursor-grabbing' : 'pointer-events-none'
@@ -89,29 +102,18 @@ export function MobileCardDeck({
         </div>
       </div>
 
-      <div className="mt-1 flex items-center justify-center gap-3">
-        <div className="flex items-center gap-1.5" aria-label="Speaker card pagination">
-          {speakers.map((speaker, index) => (
-            <button
-              key={speaker.name}
-              type="button"
-              aria-label={`Show ${speaker.name}`}
-              onClick={() => setActiveIndex(index)}
-              className={`h-2 rounded-full transition-all ${
-                index === activeIndex ? 'w-6 bg-brand-magenta' : 'w-2 bg-brand-purple/25'
-              }`}
-            />
-          ))}
-        </div>
-
-        <button
-          type="button"
-          onClick={advanceCard}
-          className="inline-flex items-center gap-1 rounded-full border border-brand-purple/20 bg-white px-3 py-1 text-xs font-bold text-brand-purple shadow-xs"
-        >
-          Swipe up
-          <span aria-hidden="true">↑</span>
-        </button>
+      <div className="mt-1 flex items-center justify-center gap-1.5" aria-label="Speaker card pagination">
+        {speakers.map((speaker, index) => (
+          <button
+            key={speaker.name}
+            type="button"
+            aria-label={`Show ${speaker.name}`}
+            onClick={() => setActiveIndex(index)}
+            className={`h-2 rounded-full transition-all ${
+              index === activeIndex ? 'w-6 bg-brand-magenta' : 'w-2 bg-brand-purple/25'
+            }`}
+          />
+        ))}
       </div>
     </div>
   );
