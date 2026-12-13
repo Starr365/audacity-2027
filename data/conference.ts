@@ -165,7 +165,7 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Entrepreneurs, founders, career professionals, creatives, and students who want clear frameworks and real-world accountability to turn ambition into consistent results.',
   },
   {
-    question: 'What is the difference between General Access (₦12,000) and Prime / Premium (₦60,000)?',
+    question: 'What is the difference between General Access and Prime / Premium?',
     answer:
       'General Access includes all conference sessions, standard seating, partner booths, and general networking. Prime / Premium adds reserved seating closer to the stage, priority check-in, and complimentary refreshments.',
   },

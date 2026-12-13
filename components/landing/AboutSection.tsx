@@ -12,7 +12,7 @@ export function AboutSection() {
     <SectionContainer
       id="about"
       surface="cream"
-      innerClassName="grid grid-cols-1 items-start gap-8 md:grid-cols-[0.9fr_1.1fr] md:gap-10"
+      innerClassName="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12"
     >
       <div>
         <motion.span
@@ -25,10 +25,7 @@ export function AboutSection() {
           About the Conference
         </motion.span>
 
-        <SectionHeading
-          text="The Audacity Conference 2027: Building Success Systems"
-          spacing="tight"
-        />
+        <SectionHeading text="The Audacity Conference 2027: Building Success Systems" />
 
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -55,12 +52,12 @@ export function AboutSection() {
       <div>
         <MobileCardDeck speakers={ABOUT_SPEAKERS} aspectClassName="aspect-[3/4.2]" />
 
-        <div className="hidden gap-5 sm:grid sm:grid-cols-2">
+        <div className="hidden gap-5 sm:grid sm:grid-cols-2 lg:ml-auto lg:w-full lg:max-w-[340px] lg:grid-cols-1">
           {ABOUT_SPEAKERS.map((speaker) => (
             <PersonCard
               key={speaker.name}
               speaker={speaker}
-              aspectClassName="aspect-[3/4.2]"
+              aspectClassName="aspect-[4/4.5]"
             />
           ))}
         </div>

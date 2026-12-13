@@ -11,7 +11,7 @@ export function CitiesTourSection() {
   return (
     <SectionContainer id="cities" surface="sky" className="text-center">
       <SectionHeading
-        text="Lagos is first—opening the road to other states"
+        text="Lagos is first; opening the road to other states"
         spacing="tight"
       />
 
@@ -37,11 +37,10 @@ export function CitiesTourSection() {
               whileInView={{ scale: 1 }}
               viewport={{ once: true }}
               transition={{ type: 'spring', delay: index * 0.07 }}
-              className={`h-7 w-7 rounded-full sm:h-[34px] sm:w-[34px] ${
-                isFirst
+              className={`h-7 w-7 rounded-full sm:h-[34px] sm:w-[34px] ${isFirst
                   ? 'city-dot-first bg-brand-magenta opacity-100'
                   : 'city-dot-wave bg-brand-purple opacity-25'
-              }`}
+                }`}
             />
           );
         })}

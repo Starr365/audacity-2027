@@ -20,10 +20,7 @@ export function LastYearSection() {
         2026 Recap · 24 January 2026
       </motion.span>
 
-      <SectionHeading
-        text="Last Year (2026): Fearless — Turning Bold Ideas into Breakthroughs"
-        spacing="tight"
-      />
+      <SectionHeading text="Last Year (2026): Fearless — Turning Bold Ideas into Breakthroughs" />
 
       <motion.p
         initial={{ opacity: 0, y: 20 }}

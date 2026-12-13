@@ -125,7 +125,7 @@ function TitlePlate({ text, direction, delay, className }: TitlePlateProps) {
       }}
       animate={{ clipPath: 'inset(-40% -10% -40% -10%)' }}
       transition={{ delay, duration: 0.7, ease: [0.77, 0, 0.18, 1] }}
-      className={`inline-block rounded-[16px] px-[0.5em] pb-[0.16em] pt-[0.08em] text-[clamp(2.5rem,11.5vw,8rem)] font-extrabold leading-none tracking-[-0.035em] shadow-[0_18px_40px_-18px_rgba(63,21,89,0.5)] sm:rounded-[18px] ${className}`}
+      className={`inline-block rounded-[16px] px-[0.5em] pb-[0.16em] pt-[0.08em] text-[clamp(2.5rem,11.5vw,7.5rem)] font-extrabold leading-none tracking-[-0.035em] shadow-[0_18px_40px_-18px_rgba(63,21,89,0.5)] sm:rounded-[18px] ${className}`}
     >
       {[...text].map((char, index) => (
         <motion.span
@@ -256,15 +256,31 @@ export function HeroSection() {
         </motion.div>
 
         <h1
-          aria-label="Success Systems"
+          aria-label="Building Success Systems"
           className="relative mb-[26px] mt-[34px] grid justify-items-center gap-2.5"
         >
-          <TitlePlate
-            text="Success"
-            direction={-1}
-            delay={HERO_REVEAL_DELAY + 0.2}
-            className="bg-brand-sky text-brand-purple"
-          />
+          <span className="relative inline-block">
+            <motion.span
+              aria-hidden="true"
+              initial={{ opacity: 0, scale: 0.4, y: 12, rotate: -12 }}
+              animate={{ opacity: 1, scale: 1, y: 0, rotate: -6 }}
+              transition={{
+                type: 'spring',
+                stiffness: 260,
+                damping: 14,
+                delay: HERO_REVEAL_DELAY + 1.8,
+              }}
+              className="mb-1.5 block text-center text-[clamp(1.1rem,4.2vw,1.85rem)] font-extrabold uppercase tracking-[0.14em] text-brand-purple sm:absolute sm:-left-10 sm:-top-7 sm:mb-0 md:-left-16 md:-top-8"
+            >
+              Building
+            </motion.span>
+            <TitlePlate
+              text="Success"
+              direction={-1}
+              delay={HERO_REVEAL_DELAY + 0.2}
+              className="bg-brand-sky text-brand-purple"
+            />
+          </span>
           <TitlePlate
             text="Systems"
             direction={1}
@@ -277,7 +293,7 @@ export function HeroSection() {
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: HERO_REVEAL_DELAY + 1.9 }}
+          transition={{ delay: HERO_REVEAL_DELAY + 1.95 }}
           className="mx-auto mb-7 max-w-[520px] text-[1.1rem]"
         >
           Don’t just desire success. Build the systems that make it possible.
