@@ -270,7 +270,7 @@ export function HeroSection() {
                 damping: 14,
                 delay: HERO_REVEAL_DELAY + 1.8,
               }}
-              className="mb-1.5 block text-center text-[clamp(1.1rem,4.2vw,1.85rem)] font-extrabold uppercase tracking-[0.14em] text-brand-purple sm:absolute sm:-left-10 sm:-top-7 sm:mb-0 md:-left-16 md:-top-8"
+              className="mb-1 block text-center text-[clamp(1.65rem,5.5vw,3.1rem)] font-black uppercase tracking-tight text-brand-purple sm:absolute sm:-left-6 sm:-top-9 sm:mb-0 md:-left-12 md:-top-11"
             >
               Building
             </motion.span>

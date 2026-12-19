@@ -12,7 +12,7 @@ export function AboutSection() {
     <SectionContainer
       id="about"
       surface="cream"
-      innerClassName="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12"
+      innerClassName="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12"
     >
       <div>
         <motion.span
